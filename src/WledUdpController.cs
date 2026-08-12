@@ -7,7 +7,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 
-namespace SteamFillTray
+namespace HapticMotionAuraLight
 {
     public sealed class WledPreset
     {

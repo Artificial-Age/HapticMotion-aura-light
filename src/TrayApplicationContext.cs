@@ -6,7 +6,7 @@ using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-namespace SteamFillTray
+namespace HapticMotionAuraLight
 {
     public class TrayApplicationContext : ApplicationContext
     {
@@ -33,7 +33,8 @@ namespace SteamFillTray
         private readonly Dictionary<string, byte[]> _screenRgbByIp = new(StringComparer.OrdinalIgnoreCase);
 
         private const string StartupRegistryKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-        private const string StartupValueName = "SteamFillTray";
+        private const string StartupValueName = "HapticMotionAuraLight";
+        private const string LegacyStartupValueName = "SteamFillTray";
 
         public TrayApplicationContext()
         {
@@ -63,7 +64,7 @@ namespace SteamFillTray
             {
                 Icon = CreateTrayIcon(),
                 ContextMenuStrip = contextMenu,
-                Text = "SteamFill ARGB - Idle",
+                Text = "HapticMotionAuraLight - Idle",
                 Visible = true
             };
 
@@ -302,7 +303,7 @@ namespace SteamFillTray
                                 _syncContext.Post(_ =>
                                 {
                                     _menuStatus.Text = "Status: Screen Mirror";
-                                    _trayIcon.Text = TruncateTrayText("SteamFill - Screen Mirror");
+                                    _trayIcon.Text = TruncateTrayText("HapticMotionAuraLight - Screen Mirror");
                                 }, null);
                             }
                             else
@@ -316,7 +317,7 @@ namespace SteamFillTray
                                 _syncContext.Post(_ =>
                                 {
                                     _menuStatus.Text = "Status: Idle";
-                                    _trayIcon.Text = TruncateTrayText("SteamFill - Idle");
+                                    _trayIcon.Text = TruncateTrayText("HapticMotionAuraLight - Idle");
                                 }, null);
                             }
                         }
@@ -456,7 +457,8 @@ namespace SteamFillTray
                 {
                     if (key != null)
                     {
-                        return key.GetValue(StartupValueName) != null;
+                        return key.GetValue(StartupValueName) != null
+                            || key.GetValue(LegacyStartupValueName) != null;
                     }
                 }
             }
@@ -479,10 +481,12 @@ namespace SteamFillTray
                         {
                             string executablePath = Application.ExecutablePath;
                             key.SetValue(StartupValueName, $"\"{executablePath}\"");
+                            key.DeleteValue(LegacyStartupValueName, false);
                         }
                         else
                         {
                             key.DeleteValue(StartupValueName, false);
+                            key.DeleteValue(LegacyStartupValueName, false);
                         }
                     }
                 }

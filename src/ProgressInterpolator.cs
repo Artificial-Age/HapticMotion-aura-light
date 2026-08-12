@@ -1,6 +1,6 @@
 using System;
 
-namespace SteamFillTray
+namespace HapticMotionAuraLight
 {
     /// <summary>
     /// Estimates live progress between bursty Steam ACF manifest updates using

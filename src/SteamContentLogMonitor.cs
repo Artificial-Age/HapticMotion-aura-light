@@ -4,7 +4,7 @@ using System.IO;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace SteamFillTray
+namespace HapticMotionAuraLight
 {
     /// <summary>
     /// Tails content_log.txt for checkpoint lines (start/resume) and download rate (Mbps).

@@ -6,7 +6,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace SteamFillTray
+namespace HapticMotionAuraLight
 {
     public class SettingsForm : Form
     {
@@ -140,7 +140,7 @@ namespace SteamFillTray
 
         private void InitializeComponents()
         {
-            Text = "SteamFill ARGB Settings";
+            Text = "HapticMotion Aura Light Settings";
             ClientSize = new Size(780, 820);
             MinimumSize = new Size(700, 680);
             FormBorderStyle = FormBorderStyle.Sizable;

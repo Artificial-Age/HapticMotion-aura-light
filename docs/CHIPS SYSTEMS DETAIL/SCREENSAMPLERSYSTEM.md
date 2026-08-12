@@ -11,7 +11,7 @@ The `SCREENSAMPLERSYSTEM` captures a configurable rectangular zone per connected
 - **Settings Diagram**: Provides an interactive monitor diagram (`ScreenZonePanel`); with 2+ lights, all zones on the current monitor are drawn together (blue = editable; others dashed/labeled). "Zone for light" or clicking an overlay selects which zone to edit.
 
 ## Configuration & State
-Stored in `%APPDATA%\SteamFill\config.json` (via `AppConfig` / `WledLight`):
+Stored in `%APPDATA%\HapticMotionAuraLight\config.json` (via `AppConfig` / `WledLight`):
 - `AmbientMode = 4` (`ScreenMirror`) enables this system globally for all lights.
 - Per light: `ScreenMonitorIndex`, `ScreenZoneX/Y/W/H`, `ScreenMirrorReverse`.
 - Shared: `ScreenMirrorHz` (5–30), `ScreenMirrorSaturation`, `ScreenMirrorGainR/G/B`.

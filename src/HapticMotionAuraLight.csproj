@@ -7,6 +7,11 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>12</LangVersion>
+    <RootNamespace>HapticMotionAuraLight</RootNamespace>
+    <AssemblyName>HapticMotionAuraLight</AssemblyName>
+    <Product>HapticMotion Aura Light</Product>
+    <AssemblyTitle>HapticMotion Aura Light</AssemblyTitle>
+    <Company>HapticMotion</Company>
     <ApplicationIcon></ApplicationIcon>
   </PropertyGroup>
 

@@ -1049,3 +1049,35 @@ SAFE — NO IMPACT:
  ✓ Idle per-light sampling — Unaffected; display-only for Settings diagram.
  ✓ Single-light setups — No overlays; prior UI unchanged.
 -------------------------------------------
+
+═══════════════════════════════════════════
+CHANGE: Rename product identity to HapticMotionAuraLight
+FILE: Solution/csproj, all src namespaces, Program/Tray/Settings/ConfigManager/SteamDownloadTracker
+DATE: 2026-08-12 00:26:26
+WHY: Align solution, assembly, exe, namespace, AppData, mutex, startup registry, and UI strings with the public HapticMotion Aura Light product name so open-source builds and support paths match. ADR-0005.
+ADR: ADR-0005
+═══════════════════════════════════════════
+
+WHAT ACTUALLY CHANGED:
+ * Renamed SteamFillTray.csproj / ARGB Steam.sln to HapticMotionAuraLight.*; namespace SteamFillTray → HapticMotionAuraLight.
+ * AppData config/logs now live under %APPDATA%\HapticMotionAuraLight (legacy SteamFill config migrated on load).
+ * Tray/settings titles, single-instance mutex, and Run-on-Startup registry value updated; old SteamFillTray startup value cleared when configuring startup.
+
+DIRECT EFFECTS (things this change immediately touches):
+ → HapticMotionAuraLight.exe — Default build/publish output name without extra AssemblyName overrides.
+ → ConfigManager — Reads/writes new AppData folder; copies legacy SteamFill config into it once.
+ → Windows Registry Run key — Uses HapticMotionAuraLight and removes SteamFillTray when startup is toggled.
+
+RIPPLE EFFECTS (things that depend on what was touched):
+ ⚠ Existing SteamFillTray.exe processes — Different mutex name, so old and new builds can both run until the old one is exited.
+ ⚠ GitHub release v0.1.0 — Source identity now matches the released exe name; a follow-up release should ship this rename.
+
+NEEDS CHECKING:
+ □ Launch once with an existing %APPDATA%\SteamFill\config.json and confirm settings appear and a new HapticMotionAuraLight config is written.
+ □ Enable Run on Startup and confirm HKCU\...\Run\HapticMotionAuraLight points at the new exe and SteamFillTray is gone.
+ □ Confirm tray tooltip and Settings window title show HapticMotion Aura Light / HapticMotionAuraLight.
+
+SAFE — NO IMPACT:
+ ✓ Steam CEF / download tracking logic — Unaffected; only branding and storage paths changed.
+ ✓ WLED UDP protocol — Unaffected; packet format and ports unchanged.
+═══════════════════════════════════════════

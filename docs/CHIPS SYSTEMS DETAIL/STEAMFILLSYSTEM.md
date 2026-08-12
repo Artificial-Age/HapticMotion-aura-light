@@ -13,7 +13,7 @@ The `STEAMFILLSYSTEM` is a lightweight, background-running Windows utility that 
 - **Silent Lifecycle Management**: Resides in the Windows System Tray with a right-click context menu, supporting run-on-startup registry integration.
 
 ## Configuration & State
-The system maintains the following state in `%APPDATA%\SteamFill\config.json`:
+The system maintains the following state in `%APPDATA%\HapticMotionAuraLight\config.json`:
 - `Lights` (array): Connected WLED devices (`Ip`, `LedCount`, per-light mirror zone fields).
 - `ProgressLightIp` (string): Which light shows Steam download progress (chosen from `Lights`).
 - `WledIp` / `LedCount` (legacy): Kept in sync with the progress/first light after migration.
@@ -42,6 +42,7 @@ The system maintains the following state in `%APPDATA%\SteamFill\config.json`:
 ## Changelog
 - **2026-07-19**: Multi-light list + exclusive Steam progress IP; mirror fan-out with per-light zones (ADR-0004).
 - **2026-07-19**: Idle ambient mode `ScreenMirror` integrates SCREENSAMPLERSYSTEM; download progress still overrides mirror on the progress light (ADR-0003).
+- **2026-08-12**: Product identity unified to HapticMotionAuraLight (assembly, AppData, mutex, startup, UI) under ADR-0005; legacy SteamFill config migrated on load.
 - **2026-07-11**: Fixed Idle-during-download: accept ACF `UpdateStarted` as active (Steam omits Running bits), query CEF before ACF, parse GB/GB download UI text.
 - **2026-07-11**: Fixed ACF StateFlags bit masks (UpdateRunning=256, UpdatePaused=512, UpdateStarted=1024) — previous wrong constants caused all downloads to be ignored as Idle.
 - **2026-07-11**: Fixed CEF target selection to prefer Downloads/Steam pages, use 127.0.0.1, and skip SharedJSContext / about:blank supernavs.

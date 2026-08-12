@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using Microsoft.Win32;
 
-namespace SteamFillTray
+namespace HapticMotionAuraLight
 {
     public static class SteamPathResolver
     {

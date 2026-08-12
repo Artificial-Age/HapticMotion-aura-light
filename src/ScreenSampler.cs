@@ -6,7 +6,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
-namespace SteamFillTray
+namespace HapticMotionAuraLight
 {
     /// <summary>
     /// Captures a rectangular screen zone via GDI and maps columns into LED RGB triples.

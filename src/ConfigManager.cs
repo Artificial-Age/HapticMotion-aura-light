@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 
-namespace SteamFillTray
+namespace HapticMotionAuraLight
 {
     public class SampleColor
     {
@@ -173,23 +173,34 @@ namespace SteamFillTray
     {
         private static readonly string ConfigDir = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-            "SteamFill"
+            "HapticMotionAuraLight"
         );
         private static readonly string ConfigPath = Path.Combine(ConfigDir, "config.json");
+        private static readonly string LegacyConfigPath = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            "SteamFill",
+            "config.json"
+        );
 
         public static AppConfig Load()
         {
             try
             {
-                if (File.Exists(ConfigPath))
+                string? pathToLoad = File.Exists(ConfigPath)
+                    ? ConfigPath
+                    : (File.Exists(LegacyConfigPath) ? LegacyConfigPath : null);
+
+                if (pathToLoad != null)
                 {
-                    string json = File.ReadAllText(ConfigPath);
+                    string json = File.ReadAllText(pathToLoad);
                     var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
                     var config = JsonSerializer.Deserialize<AppConfig>(json, options);
                     if (config != null)
                     {
                         MigrateAmbientConfig(config);
                         MigrateLightsConfig(config);
+                        if (pathToLoad == LegacyConfigPath)
+                            Save(config);
                         return config;
                     }
                 }

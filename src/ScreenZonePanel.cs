@@ -5,7 +5,7 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.Windows.Forms;
 
-namespace SteamFillTray
+namespace HapticMotionAuraLight
 {
     /// <summary>Non-editable zone drawn alongside the active editable zone (other lights on this monitor).</summary>
     public sealed class ZoneOverlayInfo

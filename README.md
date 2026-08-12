@@ -35,7 +35,7 @@ cd src
 dotnet publish -c Release -o ..\publish
 ```
 
-Then run `publish\SteamFillTray.exe`.
+Then run `publish\HapticMotionAuraLight.exe` (or the single-file publish under `publish\win-x64\`).
 
 ## Setup
 
@@ -46,14 +46,17 @@ Then run `publish\SteamFillTray.exe`.
 
 Config is stored at:
 
-`%APPDATA%\SteamFill\config.json`
+`%APPDATA%\HapticMotionAuraLight\config.json`
+
+(Legacy `%APPDATA%\SteamFill\config.json` is migrated automatically on first launch.)
 
 ## Project layout
 
 ```
-src/          C# WinForms tray app (.NET 8)
-docs/         Architecture notes & ADRs
-LICENSE       MIT
+HapticMotionAuraLight.sln
+src/HapticMotionAuraLight.csproj   WinForms tray app (.NET 8)
+docs/                              Architecture notes & ADRs
+LICENSE                            MIT
 ```
 
 ## License

@@ -8,7 +8,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace SteamFillTray
+namespace HapticMotionAuraLight
 {
     /// <summary>
     /// Progress sources (priority):
@@ -151,7 +151,7 @@ namespace SteamFillTray
                     
                     try
                     {
-                        string logDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SteamFill");
+                        string logDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "HapticMotionAuraLight");
                         Directory.CreateDirectory(logDir);
                         File.AppendAllText(Path.Combine(logDir, "cef_log.txt"), $"[{DateTime.Now:HH:mm:ss}] CEF query returned: {val} (isCefActive={_isCefActive})\n");
                     }
@@ -177,7 +177,7 @@ namespace SteamFillTray
             }
             catch (Exception ex)
             {
-                string logDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SteamFill");
+                string logDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "HapticMotionAuraLight");
                 try
                 {
                     Directory.CreateDirectory(logDir);
@@ -335,11 +335,11 @@ namespace SteamFillTray
             if (_activeAppCount > 0)
             {
                 return string.Create(CultureInfo.InvariantCulture,
-                    $"SteamFill - {pct:P1}{estTag} @ {mbps:F0}Mbps ({_activeAppCount} active)");
+                    $"HapticMotionAuraLight - {pct:P1}{estTag} @ {mbps:F0}Mbps ({_activeAppCount} active)");
             }
 
             return string.Create(CultureInfo.InvariantCulture,
-                $"SteamFill - {pct:P1}{estTag} @ {mbps:F0}Mbps");
+                $"HapticMotionAuraLight - {pct:P1}{estTag} @ {mbps:F0}Mbps");
         }
 
         public string GetDebugStatus()
