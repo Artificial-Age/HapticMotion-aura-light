@@ -1,0 +1,49 @@
+## Build
+bin/
+obj/
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rtifacts/
+
+## Visual Studio / Rider / VS Code
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json.example
+
+## NuGet
+*.nupkg
+*.snupkg
+**/packages/*
+!**/packages/build/
+project.lock.json
+project.fragment.lock.json
+
+## Publish / local outputs
+publish/
+*.exe
+*.dll
+*.pdb
+!src/**/*.cs
+*.zip
+
+## OS / junk
+Thumbs.db
+Desktop.ini
+.DS_Store
+*~
+
+## Secrets / local machine config (never commit)
+*.local.json
+.env
+.env.*
+**/appsettings.*.local.json
