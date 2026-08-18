@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=3840, height=2160" />
+    <title>GameBoy ESP — title card</title>
+    <link rel="stylesheet" href="assets/theme.css" />
+    <script src="assets/vendor/gsap.min.js"></script>
+  </head>
+  <body>
+    <!--
+      The hero card, built from the reference frame: heavy stacked title, hairline
+      rule, letterspaced tagline, and a row of line-icon features. Standalone so it
+      can be cut in anywhere (cold open, chapter break, thumbnail plate).
+
+        render:  node <hyperframes> render . -c ./compositions/title-card.html -o title.mp4 -f 30 -q high
+        still:   node <hyperframes> snapshot . -c ./compositions/title-card.html --at 5
+    -->
+    <div
+      id="root"
+      data-composition-id="title"
+      data-start="0"
+      data-duration="6"
+      data-width="3840"
+      data-height="2160"
+    >
+      <div id="bg" class="bg clip" data-start="0" data-duration="6" data-track-index="0">
+        <div class="dots" data-anim="dots"></div>
+        <div class="dots dots--bl" data-anim="dots"></div>
+        <div class="traces" data-anim="traces">
+          <svg viewBox="0 0 780 2160" preserveAspectRatio="none">
+            <path d="M780 210 H610 L560 260 H430" /><circle cx="424" cy="260" r="6" />
+            <path d="M780 400 H660 L620 440 H470" /><circle cx="464" cy="440" r="6" />
+            <path d="M780 660 H700 L650 610 H520 L480 650 H360" /><circle cx="354" cy="650" r="6" />
+            <path d="M780 900 H640 L600 940 H500" /><circle cx="494" cy="940" r="6" />
+            <path d="M780 1180 H690 L640 1130 H540" /><circle cx="534" cy="1130" r="6" />
+            <path d="M780 1440 H620 L580 1480 H420" /><circle cx="414" cy="1480" r="6" />
+            <path d="M780 1700 H700 L660 1660 H560 L520 1700 H430" /><circle cx="424" cy="1700" r="6" />
+            <path d="M780 1930 H650 L610 1890 H500" /><circle cx="494" cy="1890" r="6" />
+          </svg>
+        </div>
+        <div class="mark mark--tl" data-anim="mark">
+          <div class="mark__slashes"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="mark__bracket"></div>
+        </div>
+        <div class="mark mark--br" data-anim="mark">
+          <div class="mark__slashes"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="mark__bracket"></div>
+        </div>
+        <div class="tick tick--t" data-anim="tick"><i></i><b></b></div>
+        <div class="tick tick--b" data-anim="tick"><i></i><b></b></div>
+      </div>
+
+      <section id="title-card" class="clip scene" data-start="0" data-duration="6" data-track-index="1">
+        <div class="scene__body">
+          <h1 class="h1" data-anim="rise">GameBoy<br />ESP</h1>
+          <div class="rule title__rule" data-anim="rule"></div>
+          <div class="title__sub" data-anim="rise">Play. Build. Connect.</div>
+
+          <div class="features">
+            <div class="feature" data-anim="stagger">
+              <div class="feature__icon">
+                <svg viewBox="0 0 40 40">
+                  <rect x="7" y="3" width="26" height="34" rx="3" />
+                  <rect x="12" y="8" width="16" height="13" />
+                  <path d="M13 27h6M16 24v6" />
+                  <circle cx="27" cy="27" r="2" /><circle cx="32" cy="27" r="0.1" />
+                </svg>
+              </div>
+              <div class="feature__label">No
+screen</div>
+            </div>
+            <div class="feature" data-anim="stagger">
+              <div class="feature__icon">
+                <svg viewBox="0 0 40 40">
+                  <rect x="11" y="11" width="18" height="18" />
+                  <rect x="16" y="16" width="8" height="8" />
+                  <path d="M16 11V6M24 11V6M16 34v-5M24 34v-5M11 16H6M11 24H6M34 16h-5M34 24h-5" />
+                </svg>
+              </div>
+              <div class="feature__label">Its own
+access point</div>
+            </div>
+            <div class="feature" data-anim="stagger">
+              <div class="feature__icon">
+                <svg viewBox="0 0 40 40">
+                  <path d="M5 15a24 24 0 0 1 30 0" />
+                  <path d="M11 22a15 15 0 0 1 18 0" />
+                  <path d="M16.5 29a7 7 0 0 1 7 0" />
+                  <circle cx="20" cy="34" r="1.6" />
+                </svg>
+              </div>
+              <div class="feature__label">Any
+browser</div>
+            </div>
+            <div class="feature" data-anim="stagger">
+              <div class="feature__icon">
+                <svg viewBox="0 0 40 40">
+                  <polyline points="14,12 5,20 14,28" />
+                  <polyline points="26,12 35,20 26,28" />
+                  <path d="M22 8l-4 24" />
+                </svg>
+              </div>
+              <div class="feature__label">Open
+source</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.from("#bg [data-anim='dots']", { opacity: 0, duration: 0.8 }, 0);
+      tl.from("#bg [data-anim='traces']", { opacity: 0, duration: 1 }, 0.1);
+      tl.from("#bg [data-anim='mark']", { opacity: 0, x: -24, duration: 0.6, stagger: 0.08 }, 0);
+      tl.from("#bg [data-anim='tick']", { opacity: 0, scaleX: 0, duration: 0.7, stagger: 0.1 }, 0.15);
+      tl.from("#title-card [data-anim='rise']", { opacity: 0, y: 44, duration: 0.75, stagger: 0.18 }, 0.25);
+      tl.from("#title-card [data-anim='rule']", { scaleX: 0, duration: 0.7 }, 0.6);
+      tl.from("#title-card [data-anim='stagger']", { opacity: 0, y: 30, duration: 0.6, stagger: 0.11 }, 0.95);
+      window.__timelines["title"] = tl;
+    </script>
+  </body>
+</html>

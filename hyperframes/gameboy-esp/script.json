@@ -1,0 +1,1468 @@
+{
+  "project": "GameBoy ESP",
+  "canvas": {
+    "width": 3840,
+    "height": 2160,
+    "fps": 30
+  },
+  "gapSeconds": 0,
+  "notes": "start/duration are cut from the VO script timestamps. After F5 synth, run scripts/build-timeline.mjs to re-derive them from real WAV durations.",
+  "scenes": [
+    {
+      "id": "cold-open",
+      "tc": "0:00",
+      "start": 0,
+      "duration": 8,
+      "kind": "footage",
+      "stamp": "01 / COLD OPEN",
+      "narration": "I wanted a Game Boy that I could actually carry around without carrying a Game Boy.",
+      "visual": "Hands pat pockets. Empty. A real DMG sits on a shelf, not coming with us. Smash to a bare ESP32-S3 on a table, USB cable only."
+    },
+    {
+      "id": "not-a-clone",
+      "tc": "0:08",
+      "start": 8,
+      "duration": 5,
+      "kind": "footage",
+      "stamp": "02 / NOT A CLONE",
+      "narration": "Not another handheld clone with a screen glued to a PCB.",
+      "visual": "Fast stills of ESP32 handhelds: LCD, buttons, custom shell. Hard cut. None of that is this video."
+    },
+    {
+      "id": "chip-in-pocket",
+      "tc": "0:13",
+      "start": 13,
+      "duration": 10,
+      "kind": "footage",
+      "stamp": "03 / THE IDEA",
+      "narration": "I wanted the console to be a chip in my pocket, and the screen to be whatever you already have in your hand.",
+      "visual": "Chip dropped into a jacket pocket. Cut to a closed fist opening on a phone."
+    },
+    {
+      "id": "any-browser",
+      "tc": "0:23",
+      "start": 23,
+      "duration": 15,
+      "kind": "graphic",
+      "stamp": "04 / THE PREMISE",
+      "narration": "Phone. Tablet. Laptop. Any browser. Nobody installs anything. You join a Wi-Fi network, you play, you leave.",
+      "visual": "Three-way split: phone, tablet, laptop all on a gray Game Boy page. No App Store. Wi-Fi picker: ESP-GameBoy. Join. Play. Phone locks and walks away. Board still lit.",
+      "blocks": [
+        {
+          "type": "kicker",
+          "text": "The premise"
+        },
+        {
+          "type": "h2",
+          "text": "Any browser\nbecomes the screen"
+        },
+        {
+          "type": "rule",
+          "width": "46rem"
+        },
+        {
+          "type": "chips",
+          "items": [
+            {
+              "k": "Client",
+              "v": "Phone"
+            },
+            {
+              "k": "Client",
+              "v": "Tablet"
+            },
+            {
+              "k": "Client",
+              "v": "Laptop"
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Join ESP-GameBoy",
+            "Play",
+            "Leave — nothing installed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "headless",
+      "tc": "0:38",
+      "start": 38,
+      "duration": 17,
+      "kind": "graphic",
+      "stamp": "05 / ARCHITECTURE",
+      "narration": "So I built a headless Game Boy on an ESP32. It creates its own access point, streams video and audio to a browser, and that browser becomes the display and the controller.",
+      "visual": "Wide: board + phone on a table. Overlay the pipeline: Core 1 to WebSocket to canvas. Thumb hits on-screen A.",
+      "blocks": [
+        {
+          "type": "kicker",
+          "text": "Architecture"
+        },
+        {
+          "type": "h2",
+          "text": "A headless Game Boy"
+        },
+        {
+          "type": "flow",
+          "nodes": [
+            {
+              "k": "Core 1",
+              "v": "Peanut-GB",
+              "sub": "emulate + pack"
+            },
+            {
+              "k": "Core 0",
+              "v": "SoftAP",
+              "sub": "WebSocket"
+            },
+            {
+              "k": "Client",
+              "v": "Browser",
+              "sub": "canvas + pad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-the-chip",
+      "tc": "0:55",
+      "start": 55,
+      "duration": 13,
+      "kind": "footage",
+      "stamp": "06 / NOT AN APP",
+      "narration": "No app store. No emulator on your device. The Game Boy is running on the microcontroller. Your phone is just watching.",
+      "visual": "Macro on the S3 die / antenna. Phone screen is just a window. Rack focus from LCD to the chip."
+    },
+    {
+      "id": "one-gameboy",
+      "tc": "1:08",
+      "start": 68,
+      "duration": 6,
+      "kind": "graphic",
+      "stamp": "07 / ONE",
+      "narration": "And it is one Game Boy. That part matters.",
+      "visual": "One board. Center frame. Nothing else in focus.",
+      "blocks": [
+        {
+          "type": "h1",
+          "text": "One\nGame Boy."
+        },
+        {
+          "type": "rule",
+          "width": "26rem"
+        },
+        {
+          "type": "foot",
+          "text": "That part matters."
+        }
+      ]
+    },
+    {
+      "id": "shared-object",
+      "tc": "1:14",
+      "start": 74,
+      "duration": 13,
+      "kind": "footage",
+      "stamp": "08 / A SHARED OBJECT",
+      "narration": "A real Game Boy is a shared object. You hand it to a friend. They play their file. They stop. You take it back.",
+      "visual": "Real DMG passed across a couch. Insert cartridge energy, even if it is just a look. Hands, not faces."
+    },
+    {
+      "id": "the-ritual",
+      "tc": "1:27",
+      "start": 87,
+      "duration": 27,
+      "kind": "footage",
+      "stamp": "09 / THE RITUAL",
+      "narration": "That is the ritual I wanted on a chip. Someone walks up, joins ESP-GameBoy, loads their save, plays a session, ends it. The next person joins the same access point, loads their save, and the board does not care whose pocket the last phone came from.",
+      "visual": "Person A: join AP, Settings, load their .sav, play 8 seconds, leave. Person B sits down with a different phone, same SSID, different save, different game state. Board never moves."
+    },
+    {
+      "id": "silicon-stays",
+      "tc": "1:54",
+      "start": 114,
+      "duration": 7,
+      "kind": "graphic",
+      "stamp": "10 / THE RITUAL",
+      "narration": "The silicon stays on the table. The players rotate.",
+      "visual": "Locked-off shot of the board. People enter and leave the frame. USB power bank in the corner.",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "The silicon stays\non the table."
+        },
+        {
+          "type": "rule",
+          "width": "26rem"
+        },
+        {
+          "type": "foot",
+          "text": "The players rotate."
+        }
+      ]
+    },
+    {
+      "id": "empty-search",
+      "tc": "2:01",
+      "start": 121,
+      "duration": 23,
+      "kind": "graphic",
+      "stamp": "11 / PRIOR ART",
+      "narration": "I searched for that. ESP32 handhelds exist. Phone emulators exist. A tiny board that is the console, any browser that is the screen, saves that travel with the person, not the phone? I did not find it.",
+      "visual": "Browser search. Scroll past ESP32 GB handhelds and phone emulator apps. Query sits there. No result that matches. Cursor blinks.",
+      "blocks": [
+        {
+          "type": "kicker",
+          "text": "Prior art"
+        },
+        {
+          "type": "rows",
+          "items": [
+            {
+              "k": "ESP32 handhelds",
+              "v": "Exists"
+            },
+            {
+              "k": "Phone emulators",
+              "v": "Exists"
+            },
+            {
+              "k": "Board is the console · any browser is the screen · saves follow the person",
+              "v": "Not found",
+              "mod": "warn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "easy-hard",
+      "tc": "2:24",
+      "start": 144,
+      "duration": 18,
+      "kind": "graphic",
+      "stamp": "12 / WHY IT IS HARD",
+      "narration": "That is what made me want to build it. Later I understood why the search was empty. Because this idea is easy to demo and brutally hard to make feel like a Game Boy.",
+      "visual": "Split: left is a pretty 3-second Tetris boot (the demo). Right is the same game rubber-banding (the truth). Hold both.",
+      "blocks": [
+        {
+          "type": "duo",
+          "cols": [
+            {
+              "tag": "The demo",
+              "head": "Easy",
+              "items": [
+                "Three seconds of Tetris",
+                "It boots. It draws.",
+                "Ship the clip."
+              ]
+            },
+            {
+              "tag": "The truth",
+              "head": "Brutal",
+              "items": [
+                "Thirty seconds of Tetris",
+                "It breathes wrong.",
+                "Nobody ships that."
+              ],
+              "mod": "bad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-frame",
+      "tc": "2:42",
+      "start": 162,
+      "duration": 36,
+      "kind": "graphic",
+      "stamp": "13 / THE TRUE FRAME",
+      "narration": "A Game Boy is not about sixty frames a second. A real DMG runs at four million, one hundred ninety four thousand, three hundred and four hertz. Divide that by seventy thousand two hundred and twenty four cycles per frame and you get fifty nine point seven two seven five frames a second. Sixteen milliseconds is a lie. The true frame is sixteen thousand, seven hundred and forty three microseconds. That number is going to haunt this entire project.",
+      "visual": "Big type, one line at a time. 4,194,304 / 70,224 = 59.7275. 16 ms to 62.5 FPS crossed out. 16,743 us circled, left on screen as a ghost for later.",
+      "blocks": [
+        {
+          "type": "math",
+          "rows": [
+            {
+              "text": "4,194,304 Hz  ÷  70,224 cycles",
+              "mod": "mute"
+            },
+            {
+              "text": "= 59.7275 fps",
+              "mod": "lg"
+            },
+            {
+              "text": "16 ms → 62.5 fps",
+              "mod": "strike"
+            },
+            {
+              "text": "16,743 µs",
+              "mod": "circled",
+              "note": "The true frame"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hardware",
+      "tc": "3:18",
+      "start": 198,
+      "duration": 31,
+      "kind": "graphic",
+      "stamp": "14 / HARDWARE",
+      "narration": "The hardware is an ESP32-S3 N16R8. Dual core, sixteen megabytes of flash, eight megabytes of PSRAM. USB power from a phone charger or a power bank. That is the whole console. No LCD. No buttons. No speaker on the board that matters. Just a radio, two cores, and a lot of flash.",
+      "visual": "Beauty pass: rotate the S3. Callouts pop: dual core, 16 MB, 8 MB PSRAM. Plug USB into a brick. Hands search the board for a screen that is not there.",
+      "blocks": [
+        {
+          "type": "kicker",
+          "text": "The whole console"
+        },
+        {
+          "type": "h2",
+          "text": "ESP32-S3 N16R8"
+        },
+        {
+          "type": "chips",
+          "items": [
+            {
+              "k": "CPU",
+              "v": "Dual core"
+            },
+            {
+              "k": "Flash",
+              "v": "16 MB"
+            },
+            {
+              "k": "PSRAM",
+              "v": "8 MB"
+            },
+            {
+              "k": "Power",
+              "v": "USB"
+            }
+          ]
+        },
+        {
+          "type": "chips",
+          "mod": "ghost",
+          "items": [
+            {
+              "k": "Absent",
+              "v": "LCD"
+            },
+            {
+              "k": "Absent",
+              "v": "Buttons"
+            },
+            {
+              "k": "Absent",
+              "v": "Speaker"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "one-core-fight",
+      "tc": "3:49",
+      "start": 229,
+      "duration": 13,
+      "kind": "graphic",
+      "stamp": "15 / THE SPLIT",
+      "narration": "The first thing I had to decide was the split. If emulation and Wi-Fi fight on the same core, the game stutters the moment a phone connects.",
+      "visual": "Simple diagram. One core, two jobs, red collision. Game hitch the instant a phone joins Wi-Fi.",
+      "blocks": [
+        {
+          "type": "kicker",
+          "text": "One core, two jobs"
+        },
+        {
+          "type": "duo",
+          "cols": [
+            {
+              "tag": "Job A",
+              "head": "Emulation",
+              "items": [
+                "4.19 MHz of CPU",
+                "Every 16,743 µs"
+              ]
+            },
+            {
+              "tag": "Job B",
+              "head": "Wi-Fi",
+              "items": [
+                "A phone just joined",
+                "Stutter",
+                "→ collision"
+              ],
+              "mod": "bad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core-split",
+      "tc": "4:02",
+      "start": 242,
+      "duration": 22,
+      "kind": "graphic",
+      "stamp": "16 / THE SPLIT",
+      "narration": "So Core 1 is the Game Boy. It runs Peanut-GB, packs each frame, and captures audio. Core 0 is the radio. It hosts the access point, serves the web UI, and shoves binary WebSocket packets at whoever just joined.",
+      "visual": "Two-column card. Core 1: Peanut-GB, pack, APU. Core 0: AP, HTTP, WebSocket. Packets leave toward a phone that just appeared.",
+      "blocks": [
+        {
+          "type": "duo",
+          "cols": [
+            {
+              "tag": "Core 1",
+              "head": "The Game Boy",
+              "items": [
+                "Peanut-GB",
+                "Pack the frame",
+                "Capture the APU"
+              ]
+            },
+            {
+              "tag": "Core 0",
+              "head": "The radio",
+              "items": [
+                "SoftAP",
+                "HTTP / web UI",
+                "Binary WebSocket"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "one-byte",
+      "tc": "4:24",
+      "start": 264,
+      "duration": 20,
+      "kind": "graphic",
+      "stamp": "17 / CONTROLLER",
+      "narration": "Buttons come back the other way as a single byte. Eight bits. Eight Game Boy buttons. Right, left, up, down, A, B, Select, Start. That is the entire controller protocol.",
+      "visual": "One byte, eight bits lighting up as thumbs hit the on-screen pad. No extra HUD. That is the whole protocol.",
+      "blocks": [
+        {
+          "type": "kicker",
+          "text": "The entire controller protocol"
+        },
+        {
+          "type": "h2",
+          "text": "One byte"
+        },
+        {
+          "type": "bits",
+          "items": [
+            {
+              "n": "0",
+              "l": "Right",
+              "on": true
+            },
+            {
+              "n": "1",
+              "l": "Left"
+            },
+            {
+              "n": "2",
+              "l": "Up"
+            },
+            {
+              "n": "3",
+              "l": "Down"
+            },
+            {
+              "n": "4",
+              "l": "A",
+              "on": true
+            },
+            {
+              "n": "5",
+              "l": "B"
+            },
+            {
+              "n": "6",
+              "l": "Select"
+            },
+            {
+              "n": "7",
+              "l": "Start"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video-math",
+      "tc": "4:44",
+      "start": 284,
+      "duration": 39,
+      "kind": "graphic",
+      "stamp": "18 / VIDEO",
+      "narration": "Video is the part that decides if this is a toy or a console. A Game Boy screen is one sixty by one forty four. That is twenty three thousand and forty pixels, but only four shades. Two bits per pixel. Pack four pixels into one byte and a whole frame collapses to five thousand seven hundred and sixty bytes. Add a tiny header and a chunk of PCM, and you can push a frame over SoftAP without pretending this is an HDMI stream.",
+      "visual": "160x144 grid. Four gray swatches. Pixels fold into bytes: 23,040 to 5,760. Packet anatomy: type, audio length, PCM, video. Not HDMI. A small brick sliding over Wi-Fi.",
+      "blocks": [
+        {
+          "type": "math",
+          "rows": [
+            {
+              "text": "160 × 144  =  23,040 px",
+              "mod": "mute"
+            },
+            {
+              "text": "4 shades  =  2 bits / px",
+              "mod": "mute"
+            },
+            {
+              "text": "23,040 px → 5,760 bytes",
+              "mod": "lg"
+            }
+          ]
+        },
+        {
+          "type": "shades",
+          "items": [
+            "00",
+            "01",
+            "10",
+            "11"
+          ]
+        },
+        {
+          "type": "packet",
+          "segs": [
+            {
+              "k": "Type",
+              "v": "1 B",
+              "flex": 7
+            },
+            {
+              "k": "Audio len",
+              "v": "2 B",
+              "flex": 8
+            },
+            {
+              "k": "PCM",
+              "v": "~549 B",
+              "flex": 23
+            },
+            {
+              "k": "Video",
+              "v": "5,760 B",
+              "flex": 62,
+              "mod": "fill"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canvas-scale",
+      "tc": "5:23",
+      "start": 323,
+      "duration": 17,
+      "kind": "graphic",
+      "stamp": "19 / THE CLIENT",
+      "narration": "The browser unpacks those two-bit values, paints them onto a one sixty by one forty four canvas, and scales that tiny rectangle up into something that looks like a Game Boy again.",
+      "visual": "Tiny canvas in the corner, then scale up into the gray bezel UI. Pixel-perfect, then big.",
+      "blocks": [
+        {
+          "type": "flow",
+          "nodes": [
+            {
+              "k": "Unpack",
+              "v": "2-bit values",
+              "sub": "4 px per byte"
+            },
+            {
+              "k": "Paint",
+              "v": "160 × 144",
+              "sub": "canvas, 1:1"
+            },
+            {
+              "k": "Scale",
+              "v": "Nearest",
+              "sub": "pixel-perfect"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-browsers",
+      "tc": "5:40",
+      "start": 340,
+      "duration": 11,
+      "kind": "graphic",
+      "stamp": "20 / THE CLIENT",
+      "narration": "Chrome on a phone. Safari on a tablet. A desktop window. Same page. Same stream. Same chip.",
+      "visual": "Hard cuts, same frame of gameplay, three browsers, three devices. Pull out: one USB cable into one board.",
+      "blocks": [
+        {
+          "type": "chips",
+          "items": [
+            {
+              "k": "Phone",
+              "v": "Chrome"
+            },
+            {
+              "k": "Tablet",
+              "v": "Safari"
+            },
+            {
+              "k": "Desktop",
+              "v": "Any window"
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Same page. Same stream. Same chip."
+        }
+      ]
+    },
+    {
+      "id": "peanut-gb",
+      "tc": "5:51",
+      "start": 351,
+      "duration": 29,
+      "kind": "graphic",
+      "stamp": "21 / CREDIT",
+      "narration": "I did not write a new emulator. Game Boy on a microcontroller has been done a lot of times, and Peanut-GB is already the lean single-header core people reach for. I wanted the weird part: keep the silicon honest, and make whatever browser walked into the room feel like the original LCD.",
+      "visual": "peanut_gb.h flash on screen, then away. Door opens. A stranger's laptop sits down. Game already running.",
+      "blocks": [
+        {
+          "type": "kicker",
+          "text": "Not a new emulator"
+        },
+        {
+          "type": "mono-h2",
+          "text": "peanut_gb.h"
+        },
+        {
+          "type": "rule",
+          "width": "46rem"
+        },
+        {
+          "type": "lede",
+          "text": "The weird part is keeping the silicon honest — and making whatever browser walks into the room feel like the original LCD."
+        }
+      ]
+    },
+    {
+      "id": "first-build",
+      "tc": "6:20",
+      "start": 380,
+      "duration": 20,
+      "kind": "footage",
+      "stamp": "22 / IT COMPILED",
+      "narration": "The first build even compiled. Access point named ESP-GameBoy. Phone joins, opens a page, taps once for audio, and Tetris is suddenly coming out of a browser from a chip that has no screen.",
+      "visual": "Terminal: success. Phone Wi-Fi list: ESP-GameBoy. Tap for audio. Tetris. Hold on the board with no display while music plays from the phone."
+    },
+    {
+      "id": "wrong-chip",
+      "tc": "6:40",
+      "start": 400,
+      "duration": 22,
+      "kind": "graphic",
+      "stamp": "23 / WRONG CHIP",
+      "narration": "Then I realized I had built the whole thing for the wrong chip. I started on an ESP32-WROVER. The board on the desk was an ESP32-S3. Same family. Completely different machine.",
+      "visual": "Comedy: WROVER in firmware, S3 in the hand. Hold them side by side. Same vibe, wrong animal.",
+      "blocks": [
+        {
+          "type": "duo",
+          "cols": [
+            {
+              "tag": "In the firmware",
+              "head": "WROVER",
+              "items": [
+                "What I targeted",
+                "4 MB flash",
+                "Xtensa LX6"
+              ]
+            },
+            {
+              "tag": "On the desk",
+              "head": "S3",
+              "items": [
+                "What I owned",
+                "16 MB flash",
+                "Xtensa LX7"
+              ],
+              "mod": "bad"
+            }
+          ]
+        },
+        {
+          "type": "foot",
+          "text": "Same family. Completely different machine."
+        }
+      ]
+    },
+    {
+      "id": "retarget",
+      "tc": "7:02",
+      "start": 422,
+      "duration": 19,
+      "kind": "graphic",
+      "stamp": "24 / RETARGET",
+      "narration": "More flash. More PSRAM. A chance to stop treating the cartridge like a single file baked into the firmware. Retargeting to the S3 N16R8 is what turned this from a demo into a shared library.",
+      "visual": "One lonely rom.gb on a filesystem, then a /roms folder filling up.",
+      "blocks": [
+        {
+          "type": "kicker",
+          "text": "Retarget → S3 N16R8"
+        },
+        {
+          "type": "rows",
+          "items": [
+            {
+              "k": "Before",
+              "v": "one rom.gb baked into the firmware"
+            },
+            {
+              "k": "After",
+              "v": "/roms — a shared library"
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "From a demo into a shared library."
+        }
+      ]
+    },
+    {
+      "id": "flash-budget",
+      "tc": "7:21",
+      "start": 441,
+      "duration": 13,
+      "kind": "graphic",
+      "stamp": "25 / STORAGE",
+      "narration": "Custom partitions give about fourteen megabytes of LittleFS. That is enough for a pile of ROMs, not one rom dot g b you flash like a prayer.",
+      "visual": "Storage meter: used / free / ~14 MB.",
+      "blocks": [
+        {
+          "type": "kicker",
+          "text": "Custom partitions"
+        },
+        {
+          "type": "meter",
+          "used": 34,
+          "usedLabel": "Used",
+          "freeLabel": "Free",
+          "totalLabel": "~14 MB LittleFS"
+        }
+      ]
+    },
+    {
+      "id": "rom-manager",
+      "tc": "7:34",
+      "start": 454,
+      "duration": 23,
+      "kind": "footage",
+      "stamp": "26 / CARTRIDGES",
+      "narration": "Upload from the device in your hand. Nintendo logo check so random files do not brick the session. A settings page with used, free, and total flash. Play a game, and it autosaves, swaps the cartridge, and reboots into that title.",
+      "visual": "Phone Files picker to .gb. Reject a dummy file. Accept a real ROM. Play. Brief reboot. New title boots."
+    },
+    {
+      "id": "saves",
+      "tc": "7:57",
+      "start": 477,
+      "duration": 41,
+      "kind": "graphic",
+      "stamp": "27 / SAVES",
+      "narration": "Saves are how the pass-around actually works. Battery RAM writes to flash every fifteen seconds when dirty, and always before a reboot or a cartridge swap. You load your save. You play. You end the session. The next person joins the same AP and loads theirs. Download a save. Upload a save. Delete a save. The chip remembers each run the way a cartridge would. The browser remembers nothing. That is the point.",
+      "visual": "Settings, Save data. Upload person A's .sav. Play. End. Person B, new device, their .sav. Overlay: browser cache empty. Flash: /saves/ still there.",
+      "blocks": [
+        {
+          "type": "kicker",
+          "text": "Battery RAM"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Flush to flash every 15 s when dirty",
+            "Always before a reboot or a cartridge swap",
+            "Upload · download · delete a .sav"
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "The chip remembers.\nThe browser does not."
+        }
+      ]
+    },
+    {
+      "id": "no-install",
+      "tc": "8:38",
+      "start": 518,
+      "duration": 21,
+      "kind": "graphic",
+      "stamp": "28 / NO INSTALL",
+      "narration": "You can hand someone a phone they have never used for this project, or a tablet, or a PC, and they are in. No sideload. No account. No install my A P K. Connect and play.",
+      "visual": "Clean phone. No extra icon on the home screen. Wi-Fi to browser to game. Strike through APK / App Store / account.",
+      "blocks": [
+        {
+          "type": "rows",
+          "items": [
+            {
+              "k": "Sideload an APK",
+              "v": "No",
+              "mod": "strike"
+            },
+            {
+              "k": "App Store",
+              "v": "No",
+              "mod": "strike"
+            },
+            {
+              "k": "An account",
+              "v": "No",
+              "mod": "strike"
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "text": "Connect\nand play."
+        }
+      ]
+    },
+    {
+      "id": "fantasy",
+      "tc": "8:59",
+      "start": 539,
+      "duration": 12,
+      "kind": "graphic",
+      "stamp": "29 / THE TURN",
+      "narration": "That is the product fantasy. Then you play it for more than thirty seconds and the fantasy starts lying.",
+      "visual": "Smile-hold on Tetris. Clock hits 0:30. The motion goes wrong on purpose.",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "That is the\nproduct fantasy."
+        },
+        {
+          "type": "rule",
+          "width": "26rem"
+        },
+        {
+          "type": "foot",
+          "text": "Then you play it for more than thirty seconds."
+        }
+      ]
+    },
+    {
+      "id": "pacing-insane",
+      "tc": "9:11",
+      "start": 551,
+      "duration": 13,
+      "kind": "footage",
+      "stamp": "30 / THE BUG",
+      "narration": "The pacing went insane. Speeding up. Slowing down. Rubber-banding. It felt like the game was breathing wrong.",
+      "visual": "Worst-of reel. Link walks, then lurches. Audio pitches with it if you have the old build. Do not stabilize this."
+    },
+    {
+      "id": "two-clocks",
+      "tc": "9:24",
+      "start": 564,
+      "duration": 41,
+      "kind": "graphic",
+      "stamp": "31 / TWO CLOCKS",
+      "narration": "Two clocks were punching each other. The firmware was delaying sixteen milliseconds per frame. That is sixty two point five F P S. The browser was presenting at real DMG rate, about fifty nine point seven. The buffer filled up. Then the client tried to be clever. When the queue got high it sped up about fifteen percent. When it got low it slowed down about six. That adaptive help was the entire sick feeling.",
+      "visual": "Two clocks: ESP 16 ms / 62.5 vs browser 59.73. Buffer bar fills. Plus fifteen percent / minus six percent badges slam on. That is the vomit.",
+      "blocks": [
+        {
+          "type": "duo",
+          "cols": [
+            {
+              "tag": "Firmware",
+              "head": "16 ms",
+              "num": "62.5 fps",
+              "items": [
+                "delay per frame"
+              ]
+            },
+            {
+              "tag": "Browser",
+              "head": "Real DMG",
+              "num": "59.7 fps",
+              "items": [
+                "presenting rate"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "rows",
+          "items": [
+            {
+              "k": "Queue high → client speeds up",
+              "v": "+15 %",
+              "mod": "warn"
+            },
+            {
+              "k": "Queue low → client slows down",
+              "v": "−6 %",
+              "mod": "warn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "second-player",
+      "tc": "10:05",
+      "start": 605,
+      "duration": 19,
+      "kind": "footage",
+      "stamp": "32 / THE STAKES",
+      "narration": "And this is the part a second player would feel immediately. If the clock is wrong, the shared Game Boy is a gimmick. If the clock is right, you can pass the session and it still feels like nineteen eighty nine.",
+      "visual": "Friend sits down, winces at the warp, hands the phone back. Cut to a clean pass-off on the fixed build. Same couch. Different physics."
+    },
+    {
+      "id": "the-fix",
+      "tc": "10:24",
+      "start": 624,
+      "duration": 38,
+      "kind": "graphic",
+      "stamp": "33 / THE FIX",
+      "narration": "The fix was to stop approximating a Game Boy and start being one. The ESP32 now waits sixteen thousand seven hundred and forty three microseconds. The browser presents at a fixed rate. If frames pile up, we drop the backlog. We do not play it fast. If the queue goes empty, we hold a frame. A held frame looks like a hiccup. Rubber-banding feels like the universe is melting.",
+      "visual": "16,743 us returns, same type treatment as 3:06. Dropped frames vanish. One held frame. Then the melting clip again so the difference is unfair.",
+      "blocks": [
+        {
+          "type": "math",
+          "rows": [
+            {
+              "text": "16,743 µs",
+              "mod": "circled",
+              "note": "Stop approximating"
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Browser presents at a fixed rate",
+            "Frames pile up → drop the backlog",
+            "Queue goes empty → hold a frame"
+          ]
+        },
+        {
+          "type": "foot",
+          "text": "A held frame is a hiccup. Rubber-banding is the universe melting."
+        }
+      ]
+    },
+    {
+      "id": "not-sixty",
+      "tc": "11:02",
+      "start": 662,
+      "duration": 11,
+      "kind": "graphic",
+      "stamp": "34 / NOT SIXTY",
+      "narration": "People ask if it plays at sixty F P S. No. Not exactly sixty. It plays at Game Boy.",
+      "visual": "Talking head. Super: 59.7275. Not 60.00.",
+      "blocks": [
+        {
+          "type": "math",
+          "rows": [
+            {
+              "text": "59.7275",
+              "mod": "circled",
+              "note": "Not 60.00"
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "It plays at Game Boy."
+        }
+      ]
+    },
+    {
+      "id": "audio-drift",
+      "tc": "11:13",
+      "start": 673,
+      "duration": 39,
+      "kind": "graphic",
+      "stamp": "35 / AUDIO",
+      "narration": "Audio had its own quiet way of dying. The A P U is sampled as eight bit mono P C M at thirty two thousand seven hundred and sixty eight hertz. That is the classic emulator rate. A true DMG frame at that rate is five hundred forty eight point six two five samples. I truncated to five forty eight. Nineteen microseconds short. Every frame. Over a session that shortage becomes a slow underrun spiral. The music goes soft. Muddy. Wrong.",
+      "visual": "Waveform. 548.625 marked. Chop to 548. A 19 us gap ticks every frame, then stacks. Music goes dull. Face: something is off.",
+      "blocks": [
+        {
+          "type": "kicker",
+          "text": "APU · 8-bit mono PCM · 32,768 Hz"
+        },
+        {
+          "type": "math",
+          "rows": [
+            {
+              "text": "1 frame  =  548.625 samples",
+              "mod": "mute"
+            },
+            {
+              "text": "truncate → 548",
+              "mod": "strike"
+            },
+            {
+              "text": "−19 µs every frame",
+              "mod": "lg"
+            }
+          ]
+        },
+        {
+          "type": "foot",
+          "text": "A slow underrun spiral. The music goes soft, muddy, wrong."
+        }
+      ]
+    },
+    {
+      "id": "bresenham",
+      "tc": "11:52",
+      "start": 712,
+      "duration": 27,
+      "kind": "graphic",
+      "stamp": "36 / BRESENHAM",
+      "narration": "The fix is almost insultingly old-school. Bresenham. Some frames emit five hundred forty eight samples. Some emit five hundred forty nine. The average stays exactly five hundred forty eight point six two five. The Web Audio clock finally stops drifting away from the picture.",
+      "visual": "548, 549, 548, 549 stepping like a staircase. Average line locks on 548.625. Waveform and gameplay lock together.",
+      "blocks": [
+        {
+          "type": "kicker",
+          "text": "Insultingly old-school"
+        },
+        {
+          "type": "h2",
+          "text": "Bresenham"
+        },
+        {
+          "type": "stair",
+          "items": [
+            {
+              "n": "548",
+              "h": 62
+            },
+            {
+              "n": "549",
+              "h": 78
+            },
+            {
+              "n": "548",
+              "h": 62
+            },
+            {
+              "n": "549",
+              "h": 78
+            },
+            {
+              "n": "548",
+              "h": 62
+            },
+            {
+              "n": "549",
+              "h": 78
+            },
+            {
+              "n": "548",
+              "h": 62
+            },
+            {
+              "n": "549",
+              "h": 78
+            }
+          ],
+          "avg": "average = 548.625 samples / frame"
+        }
+      ]
+    },
+    {
+      "id": "late-frames",
+      "tc": "12:19",
+      "start": 739,
+      "duration": 28,
+      "kind": "graphic",
+      "stamp": "37 / LATE",
+      "narration": "Then Pokémon started talking in slow motion. Not a pacing bug this time. The emulator was just late. High L C D accuracy plus the color path blew the frame budget on the S3. When video got dropped, audio got dropped with it, so the whole machine felt drunk.",
+      "visual": "NPC text crawl in slow-mo. Frame-time bar in the red. Video drop = audio drop. Drunk.",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "The emulator\nwas just late."
+        },
+        {
+          "type": "rows",
+          "items": [
+            {
+              "k": "High LCD accuracy + colour path",
+              "v": "Over budget",
+              "mod": "warn"
+            },
+            {
+              "k": "Video dropped → audio dropped with it",
+              "v": "Drunk",
+              "mod": "warn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flags-off",
+      "tc": "12:47",
+      "start": 767,
+      "duration": 34,
+      "kind": "graphic",
+      "stamp": "38 / THE TRADE",
+      "narration": "I turned off the expensive L C D accuracy and the twelve-color path. If a frame is late, we skip drawing and keep the C P U and A P U on time. The browser still schedules the sound even when a video frame never reaches the canvas. Sprite priority is a little less perfect. Dialogue is alive again. I will take alive.",
+      "visual": "Flags off: HIGH_LCD_ACCURACY, 12_COLOUR. Late frame: skip draw, keep APU. Same dialogue, full speed. Tiny sprite-priority glitch, then shrug.",
+      "blocks": [
+        {
+          "type": "rows",
+          "items": [
+            {
+              "k": "HIGH_LCD_ACCURACY",
+              "v": "Off",
+              "mod": "strike"
+            },
+            {
+              "k": "12_COLOUR",
+              "v": "Off",
+              "mod": "strike"
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Late frame → skip the draw",
+            "CPU and APU stay on time",
+            "Browser still schedules the sound"
+          ]
+        },
+        {
+          "type": "foot",
+          "text": "Sprite priority is a little less perfect. Dialogue is alive again."
+        }
+      ]
+    },
+    {
+      "id": "why-empty",
+      "tc": "13:21",
+      "start": 801,
+      "duration": 30,
+      "kind": "graphic",
+      "stamp": "39 / WHY IT WAS EMPTY",
+      "narration": "That is when the empty search started to make sense. Getting a ROM to draw in a browser is not rare. Getting a microcontroller to be the Game Boy, stream it over its own radio, land on whatever browser just joined, and stay in time for a whole session is a pile of clocks that all want to be almost right.",
+      "visual": "Search tab still open in the background. Montage of the clocks we just met: 16 ms, 59.73, 548, frame budget. All slightly wrong.",
+      "blocks": [
+        {
+          "type": "kicker",
+          "text": "A pile of clocks"
+        },
+        {
+          "type": "chips",
+          "items": [
+            {
+              "k": "Firmware",
+              "v": "16 ms"
+            },
+            {
+              "k": "Present",
+              "v": "59.7275"
+            },
+            {
+              "k": "Samples",
+              "v": "548.625"
+            },
+            {
+              "k": "Budget",
+              "v": "16,743 µs"
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "All of them want to be almost right."
+        }
+      ]
+    },
+    {
+      "id": "almost-right",
+      "tc": "13:51",
+      "start": 831,
+      "duration": 21,
+      "kind": "graphic",
+      "stamp": "40 / ALMOST RIGHT",
+      "narration": "Almost right is how you get rubber-banding. Almost right is how music dies nineteen microseconds at a time. Almost right is why I think other people looked at this and went back to putting a screen on the board.",
+      "visual": "Three punches: warp, muddy audio, then a handheld with a glued LCD. That path is easier. We did not take it.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Almost right is rubber-banding",
+            "Almost right is music dying 19 µs at a time",
+            "Almost right is why everyone else glued on a screen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boss-fight",
+      "tc": "14:12",
+      "start": 852,
+      "duration": 19,
+      "kind": "graphic",
+      "stamp": "41 / ONBOARDING",
+      "narration": "Getting onto the phone was its own boss fight. Nobody wants to join a network and type one ninety two dot one sixty eight dot four dot one. Especially not the second person in the room who just wants their save.",
+      "visual": "Friend squints at a keypad typing 192.168.4.1. They should not have to.",
+      "blocks": [
+        {
+          "type": "kicker",
+          "text": "Its own boss fight"
+        },
+        {
+          "type": "mono-h2",
+          "text": "192.168.4.1"
+        },
+        {
+          "type": "rule",
+          "width": "46rem"
+        },
+        {
+          "type": "foot",
+          "text": "Nobody types this. Especially not the second person in the room."
+        }
+      ]
+    },
+    {
+      "id": "captive-fail",
+      "tc": "14:31",
+      "start": 871,
+      "duration": 32,
+      "kind": "graphic",
+      "stamp": "42 / FIRST IDEA",
+      "narration": "So I hijacked D N S like a captive portal. First idea: dump people straight into the Game Boy UI, WLED style. That failed. Phone captive sheets are sandboxes. WebSockets break. Web Audio breaks. Controls break. You get a Game Boy that looks like a Game Boy and plays like a poster.",
+      "visual": "Captive sheet opens the full UI. Buttons look real. Dead. No audio. Poster.",
+      "blocks": [
+        {
+          "type": "kicker",
+          "text": "First idea — the whole UI in the captive sheet"
+        },
+        {
+          "type": "rows",
+          "items": [
+            {
+              "k": "WebSockets",
+              "v": "Break",
+              "mod": "warn"
+            },
+            {
+              "k": "Web Audio",
+              "v": "Breaks",
+              "mod": "warn"
+            },
+            {
+              "k": "Controls",
+              "v": "Break",
+              "mod": "warn"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Looks like a Game Boy.\nPlays like a poster."
+        }
+      ]
+    },
+    {
+      "id": "portal-door",
+      "tc": "15:03",
+      "start": 903,
+      "duration": 37,
+      "kind": "graphic",
+      "stamp": "43 / THE DOOR",
+      "narration": "Second idea: the captive sheet is only a door. A small landing page. One tappable link to the live I P from the actual T C P connection, not a hardcoded address I hoped would stay true. Android gets a Chrome intent as a second escape hatch. The real UI only runs in the real browser on the access point origin. One extra tap. Buttons that actually work.",
+      "visual": "Same join. Small page. Big link: the live IP, not a hardcoded hope. Tap. Real Chrome/Safari. Pad works. Sound on.",
+      "blocks": [
+        {
+          "type": "kicker",
+          "text": "Second idea — the sheet is only a door"
+        },
+        {
+          "type": "flow",
+          "nodes": [
+            {
+              "k": "Captive sheet",
+              "v": "Landing",
+              "sub": "one link"
+            },
+            {
+              "k": "Live IP",
+              "v": "From the TCP conn",
+              "sub": "not hardcoded"
+            },
+            {
+              "k": "Real browser",
+              "v": "AP origin",
+              "sub": "pad + sound"
+            }
+          ]
+        },
+        {
+          "type": "foot",
+          "text": "One extra tap. Buttons that actually work."
+        }
+      ]
+    },
+    {
+      "id": "living-room",
+      "tc": "15:40",
+      "start": 940,
+      "duration": 33,
+      "kind": "footage",
+      "stamp": "44 / THE RESULT",
+      "narration": "What you have now is a pocket console that looks like a development board and behaves like a living-room Game Boy. Leave it powered on the table. Someone joins ESP-GameBoy. Taps the IP. Loads their ROM or their save. Plays. Ends the session. The next person does the same thing from a different device.",
+      "visual": "Quiet living-room hero shot. Board on the table all night. Person A, then B with a tablet. No lecture. Just the ritual, clean."
+    },
+    {
+      "id": "long-take",
+      "tc": "16:13",
+      "start": 973,
+      "duration": 14,
+      "kind": "footage",
+      "stamp": "45 / IN TUNE",
+      "narration": "Audio stays in tune. Motion stays even. If the radio hiccups, you hold a frame instead of watching time tear itself apart.",
+      "visual": "Long take. One tiny hold. No warp. Let it be boring in the good way."
+    },
+    {
+      "id": "phase-two",
+      "tc": "16:27",
+      "start": 987,
+      "duration": 31,
+      "kind": "graphic",
+      "stamp": "46 / PHASE 2",
+      "narration": "There is a sequel sitting in the architecture on purpose. The access point stays on a fixed channel so Phase two can grow an ESP-NOW link cable. Two chips. Two browsers. Cable-less multiplayer. That is not in this firmware yet. I wanted one shared Game Boy that felt finished before I tried to invent two.",
+      "visual": "Two boards on the table, a ghost cable between them. Stamp: NOT YET. Push the second board out of frame. One is enough tonight.",
+      "blocks": [
+        {
+          "type": "kicker",
+          "text": "Sitting in the architecture on purpose"
+        },
+        {
+          "type": "h2",
+          "text": "ESP-NOW link cable"
+        },
+        {
+          "type": "chips",
+          "mod": "ghost",
+          "items": [
+            {
+              "k": "Phase 2",
+              "v": "Two chips"
+            },
+            {
+              "k": "Phase 2",
+              "v": "Two browsers"
+            },
+            {
+              "k": "Status",
+              "v": "Not yet"
+            }
+          ]
+        },
+        {
+          "type": "foot",
+          "text": "One shared Game Boy that felt finished, before inventing two."
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "tc": "16:58",
+      "start": 1018,
+      "duration": 19,
+      "kind": "graphic",
+      "stamp": "47 / TRY IT",
+      "narration": "If you want to try it, flash the S3, upload the filesystem, join the network, and open the live address the portal gives you. Use legally obtained ROMs. Tap once for sound.",
+      "visual": "Tight how-to: pio upload, uploadfs, join ESP-GameBoy, tap the IP, Load ROM, tap for audio. Super: legally obtained ROMs.",
+      "blocks": [
+        {
+          "type": "kicker",
+          "text": "Try it"
+        },
+        {
+          "type": "steps",
+          "mono": true,
+          "items": [
+            "pio run -t upload",
+            "pio run -t uploadfs",
+            "join  ESP-GameBoy",
+            "tap the live IP",
+            "load ROM · tap once for audio"
+          ]
+        },
+        {
+          "type": "foot",
+          "text": "Use legally obtained ROMs."
+        }
+      ]
+    },
+    {
+      "id": "windows",
+      "tc": "17:17",
+      "start": 1037,
+      "duration": 25,
+      "kind": "footage",
+      "stamp": "48 / WINDOWS",
+      "narration": "Then sit with the strange little fact that the Game Boy is not in your phone, or your tablet, or your PC. Those are just windows. The console is the board on the table. And the next person in the room can walk up and play.",
+      "visual": "Devices go dark or drop to the table. Rack focus to the S3. A new hand enters, joins, plays. Hold."
+    },
+    {
+      "id": "endcard",
+      "tc": "17:42",
+      "start": 1062,
+      "duration": 10,
+      "kind": "graphic",
+      "stamp": "49 / END",
+      "narration": "Thank you for watching. I will see you next time.",
+      "visual": "End card: repo / flash command / ESP-GameBoy SSID. Board still powered as we fade.",
+      "blocks": [
+        {
+          "type": "h1",
+          "text": "GameBoy ESP"
+        },
+        {
+          "type": "rule",
+          "width": "46rem"
+        },
+        {
+          "type": "endRows",
+          "items": [
+            {
+              "k": "SSID",
+              "v": "ESP-GameBoy"
+            },
+            {
+              "k": "Flash",
+              "v": "pio run -t upload && pio run -t uploadfs"
+            },
+            {
+              "k": "Frame",
+              "v": "16,743 µs · 59.7275 fps"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

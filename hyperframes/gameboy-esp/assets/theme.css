@@ -1,0 +1,790 @@
+/* ============================================================
+   GAMEBOY ESP — light technical aesthetic
+   Authored for a 3840x2160 (16:9 4K) HyperFrames canvas.
+   All sizing is in rem; 1rem = 20px at 4K (= 10px at 1080p),
+   so retargeting resolution is a single font-size change.
+   ============================================================ */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("./fonts/Archivo-var-latin.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./fonts/JetBrainsMono-var-latin.woff2") format("woff2-variations");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  /* ---- palette: near-monochrome, one authentic DMG accent ---- */
+  --paper:      #f3f3f1;
+  --paper-lift: #fbfbfa;
+  --ink:        #0b0b0b;
+  --ink-soft:   #4a4a48;
+  --ink-mute:   #8d8d89;
+  --hair:       #d7d7d3;
+  --hair-soft:  #e4e4e0;
+  --dot:        #c6c6c1;
+  --dmg-0:      #cbd6a6;
+  --dmg-1:      #9aa877;
+  --dmg-2:      #62704a;
+  --dmg-3:      #2f3a24;
+  --warn:       #b23a2c;
+
+  /* ---- layout ---- */
+  --safe: 13rem;          /* 260px @4K — outer safe margin */
+  --rule: 0.15rem;        /* 3px hairline */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  font-size: 20px;        /* 1rem = 20px @ 3840x2160 */
+}
+
+html, body {
+  width: 3840px;
+  height: 2160px;
+  overflow: hidden;
+  background: var(--paper);
+  font-family: "Archivo", sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+/* ============================================================
+   SCENE SHELL
+   Every scene is a full-frame clip. The furniture (dot matrix,
+   corner slashes, hairlines) is shared so cuts feel continuous.
+   ============================================================ */
+
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 3840px;
+  height: 2160px;
+  overflow: hidden;
+  background: transparent;   /* the .bg layer paints the paper */
+}
+
+/* the persistent paper + furniture layer, mounted once under every scene */
+.bg {
+  position: absolute;
+  inset: 0;
+  width: 3840px;
+  height: 2160px;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+/* soft studio light so the flat paper reads as lit, not dead */
+.bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 52% 34%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.55) 38%, rgba(255,255,255,0) 72%),
+    radial-gradient(80% 70% at 92% 96%, rgba(190,190,185,0.20) 0%, rgba(190,190,185,0) 60%);
+  pointer-events: none;
+}
+
+.scene__body {
+  position: absolute;
+  inset: var(--safe);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ---- dot matrix field (top-right in the reference) ---- */
+.dots {
+  position: absolute;
+  top: 4.2rem;
+  right: 4.2rem;
+  width: 62rem;
+  height: 26rem;
+  background-image: radial-gradient(var(--dot) 0.22rem, transparent 0.23rem);
+  background-size: 2.35rem 2.35rem;
+  -webkit-mask-image: linear-gradient(200deg, #000 22%, transparent 82%);
+  mask-image: linear-gradient(200deg, #000 22%, transparent 82%);
+  opacity: 0.9;
+}
+.dots--bl {
+  top: auto; right: auto;
+  bottom: 4.2rem; left: 4.2rem;
+  width: 40rem; height: 18rem;
+  -webkit-mask-image: linear-gradient(20deg, #000 18%, transparent 78%);
+  mask-image: linear-gradient(20deg, #000 18%, transparent 78%);
+  opacity: 0.55;
+}
+
+/* ---- slash blocks + rule, top-left and bottom-right ---- */
+.mark {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+.mark--tl { top: 4.6rem; left: 4.6rem; }
+.mark--br { bottom: 4.6rem; right: 4.6rem; flex-direction: row-reverse; }
+
+.mark__slashes { display: flex; gap: 0.75rem; }
+.mark__slashes i {
+  display: block;
+  width: 1.5rem;
+  height: 3.4rem;
+  background: var(--ink);
+  transform: skewX(-20deg);
+}
+.mark__slashes i:nth-child(4) { opacity: 0.55; }
+.mark__slashes i:nth-child(5) { opacity: 0.28; }
+
+/* the angled bracket that trails the slashes */
+.mark__bracket {
+  width: 30rem; height: 3.4rem;
+  position: relative;
+}
+.mark__bracket::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0;
+  width: 5rem; height: 100%;
+  border-top: var(--rule) solid var(--ink);
+  border-right: var(--rule) solid var(--ink);
+  transform: skewX(-20deg);
+}
+.mark__bracket::after {
+  content: "";
+  position: absolute;
+  left: 4.6rem; top: 0;
+  width: calc(100% - 4.6rem);
+  border-top: var(--rule) solid var(--ink);
+}
+.mark--br .mark__bracket { transform: rotate(180deg); }
+
+/* ---- long hairline with a dot terminator ---- */
+.tick {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+.tick--t { top: 6.1rem; left: 46rem; width: 34rem; }
+.tick--b { bottom: 6.1rem; right: 46rem; width: 34rem; flex-direction: row-reverse; }
+.tick i {
+  flex: 1;
+  height: var(--rule);
+  background: var(--ink);
+}
+.tick b {
+  width: 1.1rem; height: 1.1rem;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+/* ---- faint circuit traces down the right edge ---- */
+.traces {
+  position: absolute;
+  top: 0; right: 0;
+  width: 78rem; height: 100%;
+  opacity: 0.30;
+  pointer-events: none;
+}
+.traces svg { width: 100%; height: 100%; }
+.traces path { fill: none; stroke: var(--ink-mute); stroke-width: 0.13rem; }
+.traces circle { fill: none; stroke: var(--ink-mute); stroke-width: 0.13rem; }
+
+/* ---- running timecode / section stamp ---- */
+.stamp {
+  position: absolute;
+  bottom: 5.4rem; left: 4.9rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.45rem;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   TYPOGRAPHY PRIMITIVES
+   ============================================================ */
+
+.kicker {
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.h1 {
+  font-size: 14.4rem;
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.028em;
+  text-transform: uppercase;
+}
+
+.h2 {
+  font-size: 8.2rem;
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.022em;
+  text-transform: uppercase;
+}
+
+.h3 {
+  font-size: 5.1rem;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.014em;
+}
+
+.lede {
+  font-size: 3.05rem;
+  font-weight: 500;
+  line-height: 1.34;
+  color: var(--ink-soft);
+  max-width: 62rem;
+}
+
+.rule {
+  height: var(--rule);
+  background: var(--ink);
+  transform-origin: left center;
+}
+
+.mono {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-ligatures: none;
+}
+
+.label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.6rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+/* ============================================================
+   LAYOUT: titlecard — the hero, built from the reference frame
+   ============================================================ */
+
+.title__kicker { margin-bottom: 3.2rem; }
+.title__rule   { width: 46rem; margin: 4.2rem 0 3.4rem; }
+.title__sub {
+  font-size: 3.4rem;
+  font-weight: 500;
+  letter-spacing: 0.30em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.features {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 9rem;
+}
+.feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.8rem;
+  padding: 0 4.4rem;
+  border-right: var(--rule) solid var(--hair);
+  min-width: 22rem;
+}
+.feature:first-child { padding-left: 0; }
+.feature:last-child  { border-right: none; }
+.feature__icon { width: 6.4rem; height: 6.4rem; }
+.feature__icon svg { width: 100%; height: 100%; }
+.feature__icon path, .feature__icon rect, .feature__icon circle, .feature__icon line, .feature__icon polyline {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linecap: square;
+}
+.feature__label {
+  font-size: 1.72rem;
+  font-weight: 600;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.5;
+  color: var(--ink);
+  white-space: pre-line;
+}
+
+/* ============================================================
+   LAYOUT: statement — one line the voice is already carrying
+   ============================================================ */
+
+.statement { max-width: 132rem; }
+.statement .kicker { margin-bottom: 3.6rem; }
+.statement__line { display: block; }
+.statement__rule { width: 26rem; margin-top: 5rem; }
+.statement__foot {
+  margin-top: 3.2rem;
+  font-size: 2.5rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+/* ============================================================
+   LAYOUT: bigmath — the number beats (16,743 us and friends)
+   ============================================================ */
+
+.math { display: flex; flex-direction: column; gap: 3.4rem; max-width: 152rem; }
+.math__row {
+  display: flex;
+  align-items: baseline;
+  gap: 2.6rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 6.6rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.math__row--lg { font-size: 8.6rem; font-weight: 700; }
+.math__row--mute { color: var(--ink-mute); font-size: 5.2rem; }
+.math__note {
+  font-family: "Archivo", sans-serif;
+  font-size: 2.1rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+/* struck-through wrong number */
+.strike { position: relative; display: inline-block; }
+.strike__bar {
+  position: absolute;
+  left: -1rem; right: -1rem;
+  top: 52%;
+  height: 0.4rem;
+  background: var(--warn);
+  transform-origin: left center;
+}
+
+/* the circled hero number */
+.circled { position: relative; display: inline-block; padding: 0 2.2rem; margin-right: 3.2rem; }
+.circled__ring {
+  position: absolute;
+  left: -2.2rem; top: -2.4rem;
+  width: calc(100% + 4.4rem);
+  height: calc(100% + 4.8rem);
+  border: 0.34rem solid var(--ink);
+  border-radius: 50%;
+  transform: rotate(-2.5deg);
+}
+
+/* the ghost that haunts the rest of the film */
+.ghost {
+  position: absolute;
+  right: 8rem; bottom: 10rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 4.4rem;
+  font-weight: 400;
+  color: var(--ink);
+  opacity: 0.13;
+  letter-spacing: 0.02em;
+}
+
+/* ============================================================
+   LAYOUT: duo — two columns that disagree
+   ============================================================ */
+
+.duo { display: flex; gap: 0; align-items: stretch; height: 62rem; }
+.duo__col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.8rem;
+  padding: 0 6.5rem;
+}
+.duo__col:first-child { padding-left: 0; border-right: var(--rule) solid var(--hair); }
+.duo__col:last-child  { padding-right: 0; }
+.duo__tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.7rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.duo__head {
+  font-size: 5.6rem;
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.duo__list { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1rem; }
+.duo__item {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 2.5rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.duo__num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 7.2rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.duo__col--bad .duo__num { color: var(--warn); }
+
+/* ============================================================
+   LAYOUT: spec — hardware callout chips
+   ============================================================ */
+
+.spec__head { margin-bottom: 5.5rem; }
+.spec__grid { display: flex; gap: 2.6rem; flex-wrap: wrap; max-width: 148rem; }
+.chip {
+  border: var(--rule) solid var(--ink);
+  padding: 2.9rem 3.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  min-width: 30rem;
+  background: var(--paper-lift);
+}
+.chip__k {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.55rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.chip__v {
+  font-size: 4.2rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+.chip--ghost { border-style: dashed; border-color: var(--hair); background: transparent; }
+.chip--ghost .chip__v { color: var(--ink-mute); text-decoration: line-through; }
+
+/* ============================================================
+   LAYOUT: flow — the pipeline (Core 1 -> WebSocket -> canvas)
+   ============================================================ */
+
+.flow { display: flex; align-items: center; gap: 0; margin-top: 4rem; }
+.node {
+  border: var(--rule) solid var(--ink);
+  background: var(--paper-lift);
+  padding: 3.4rem 4rem;
+  min-width: 34rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+.node__k {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.5rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.node__v { font-size: 3.5rem; font-weight: 700; letter-spacing: -0.012em; }
+.node__sub { font-family: "JetBrains Mono", monospace; font-size: 1.9rem; color: var(--ink-soft); }
+.arrow {
+  flex: 1;
+  height: var(--rule);
+  background: var(--ink);
+  position: relative;
+  transform-origin: left center;
+  min-width: 7rem;
+}
+.arrow::after {
+  content: "";
+  position: absolute;
+  right: 0; top: 50%;
+  width: 1.5rem; height: 1.5rem;
+  border-top: var(--rule) solid var(--ink);
+  border-right: var(--rule) solid var(--ink);
+  transform: translateY(-50%) rotate(45deg);
+}
+.arrow--back::after { right: auto; left: 0; transform: translateY(-50%) rotate(-135deg); }
+
+/* ============================================================
+   LAYOUT: bits — one byte, eight buttons
+   ============================================================ */
+
+.bits { display: flex; gap: 1.8rem; margin: 4.5rem 0 3.2rem; }
+.bit {
+  width: 15.4rem; height: 15.4rem;
+  border: var(--rule) solid var(--ink);
+  background: var(--paper-lift);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+.bit__n {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 5.4rem;
+  font-weight: 700;
+}
+.bit__l {
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.bit--on { background: var(--ink); }
+.bit--on .bit__n { color: var(--paper); }
+.bit--on .bit__l { color: var(--dot); }
+
+/* ============================================================
+   LAYOUT: packet — frame anatomy, drawn to scale
+   ============================================================ */
+
+.packet { display: flex; margin: 4.5rem 0 2.4rem; height: 13rem; }
+.seg {
+  border: var(--rule) solid var(--ink);
+  border-right-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 0 1.8rem;
+  background: var(--paper-lift);
+  overflow: hidden;
+  transform-origin: left center;
+}
+.seg:last-child { border-right-width: var(--rule); }
+.seg__k {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.32rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  white-space: nowrap;
+}
+.seg__v { font-size: 2.9rem; font-weight: 700; white-space: nowrap; }
+.seg--fill { background: var(--ink); }
+.seg--fill .seg__k { color: var(--dot); }
+.seg--fill .seg__v { color: var(--paper); }
+
+/* four shades of grey, the whole DMG palette */
+.shades { display: flex; gap: 1.6rem; margin-top: 3rem; }
+.shade {
+  width: 11rem; height: 11rem;
+  border: var(--rule) solid var(--ink);
+  display: flex; align-items: flex-end;
+  padding: 1.1rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.6rem;
+}
+.shade--0 { background: var(--dmg-0); }
+.shade--1 { background: var(--dmg-1); }
+.shade--2 { background: var(--dmg-2); color: var(--paper); }
+.shade--3 { background: var(--dmg-3); color: var(--paper); }
+
+/* ============================================================
+   LAYOUT: meter — flash budget
+   ============================================================ */
+
+.meter { width: 128rem; margin-top: 4.6rem; }
+.meter__bar {
+  height: 8.6rem;
+  border: var(--rule) solid var(--ink);
+  display: flex;
+  background: var(--paper-lift);
+  overflow: hidden;
+}
+.meter__used { background: var(--ink); transform-origin: left center; }
+.meter__legend {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.9rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.9rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+/* ============================================================
+   LAYOUT: steps — ordered beats / the Bresenham staircase
+   ============================================================ */
+
+.steps { display: flex; flex-direction: column; gap: 2.4rem; margin-top: 4rem; }
+.step { display: flex; align-items: baseline; gap: 3.2rem; }
+.step__n {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 2.1rem;
+  color: var(--ink-mute);
+  letter-spacing: 0.2em;
+  width: 6rem;
+}
+.step__t { font-size: 3.5rem; font-weight: 600; letter-spacing: -0.008em; }
+.step__t s { color: var(--ink-mute); text-decoration-thickness: 0.2rem; }
+
+.stair { display: flex; align-items: flex-end; gap: 1.4rem; margin-top: 4.4rem; min-height: 26rem; }
+.stair__col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 1.4rem; }
+.stair__bar {
+  width: 10.6rem;
+  border: var(--rule) solid var(--ink);
+  background: var(--paper-lift);
+  transform-origin: bottom center;
+}
+.stair__bar--hi { background: var(--ink); }
+.stair__n { font-family: "JetBrains Mono", monospace; font-size: 2.1rem; }
+.stair__avg {
+  margin-top: 3rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 3.4rem;
+  font-weight: 700;
+}
+
+/* ============================================================
+   LAYOUT: slate — a marked hole where live footage lands
+   ============================================================ */
+
+.slate { position: absolute; inset: 0; }
+.slate__box {
+  position: absolute;
+  inset: 15rem 17rem;
+  border: 0.28rem dashed var(--hair);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3rem;
+  padding: 0 10rem;
+}
+.slate__tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.9rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.slate__dir {
+  font-size: 4.3rem;
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--ink-soft);
+  max-width: 118rem;
+}
+.slate__vo {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 2.1rem;
+  line-height: 1.6;
+  color: var(--ink-mute);
+  max-width: 110rem;
+  border-left: var(--rule) solid var(--hair);
+  padding-left: 2.6rem;
+}
+.slate__x {
+  position: absolute;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.7rem;
+  letter-spacing: 0.2em;
+  color: var(--ink-mute);
+}
+
+/* ============================================================
+   LAYOUT: endcard
+   ============================================================ */
+
+.end { display: flex; flex-direction: column; gap: 3.4rem; }
+.end__rows { display: flex; flex-direction: column; gap: 1.6rem; margin-top: 2.4rem; }
+.end__row {
+  display: flex;
+  align-items: baseline;
+  gap: 2.8rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 2.6rem;
+  color: var(--ink-soft);
+}
+.end__row b {
+  font-weight: 400;
+  color: var(--ink-mute);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 1.7rem;
+  width: 16rem;
+}
+
+/* ============================================================
+   BLOCK PRIMITIVES used by build.mjs
+   ============================================================ */
+
+.scene__body > * { flex: none; }
+.scene__body { gap: 3.1rem; }
+
+.h1, .h2, .h3 { white-space: pre-line; }
+
+.foot {
+  font-size: 2.7rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  max-width: 118rem;
+}
+
+.mono-h2 {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 7.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* chips grid (alias of .spec__grid, used directly by blocks) */
+.chips { display: flex; gap: 2.6rem; flex-wrap: wrap; max-width: 152rem; }
+
+/* key/value rows */
+.rows { display: flex; flex-direction: column; max-width: 148rem; }
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4rem;
+  padding: 2.5rem 0;
+  border-bottom: var(--rule) solid var(--hair);
+}
+.row:first-child { border-top: var(--rule) solid var(--hair); }
+.row__k {
+  font-size: 3.05rem;
+  font-weight: 600;
+  letter-spacing: -0.006em;
+}
+.row__v {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 2.5rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  white-space: nowrap;
+}
+.row--warn .row__v { color: var(--warn); }
+.row--strike .row__k { color: var(--ink-mute); text-decoration: line-through; text-decoration-thickness: 0.16rem; }
+
+/* mono variant of the steps list (shell commands) */
+.steps--mono .step__t {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 3rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+/* duo numeric callout spacing */
+.duo__num { margin-top: 0.6rem; }

@@ -1,0 +1,14 @@
+# generated / local render products
+renders/
+snapshots*/
+preview.html
+*.mp4
+*.webm
+*.mov
+
+# voiceover: synthesised locally by F5, never committed
+scenes/
+audio/
+*.wav
+timeline.json
+synth.log
